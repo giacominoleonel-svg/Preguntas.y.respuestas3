@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío del Río Paraná 🌊</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #006994, #00bcd4);
+            color: #fff;
+            text-align: center;
+            padding: 40px;
+        }
+        h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        .pregunta {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px auto;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        button {
+            display: block;
+            margin: 10px auto;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #fff;
+            color: #006994;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 80%;
+            max-width: 300px;
+        }
+        button:hover {
+            background: #00bcd4;
+            color: #fff;
+        }
+        #resultado {
+            font-size: 1.4em;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌊 Desafío del Río Paraná 🌊</h1>
+    <p>Demostrá cuánto sabés sobre la contaminación del Paraná 🇦🇷</p>
+
+    <div id="juego" class="pregunta">
+        <p id="pregunta"></p>
+        <div id="opciones"></div>
+    </div>
+
+    <div id="resultado"></div>
+
+    <script>
+        const preguntas = [
+            {
+                texto: "¿Cuál de los siguientes contaminantes es más frecuente en el tramo medio del Paraná debido a la actividad agroindustrial?",
+                opciones: ["Arsénico", "Nitratos y fosfatos", "Mercurio", "Plomo"],
+                correcta: 1
+            },
+            {
+                texto: "¿Qué impacto tiene la deforestación en la cuenca del Paraná sobre la calidad del agua?",
+                opciones: [
+                    "Aumenta la oxigenación del agua",
+                    "Disminuye la sedimentación",
+                    "Incrementa la erosión y el arrastre de contaminantes",
+                    "Reduce la contaminación orgánica"
+                ],
+                correcta: 2
+            },
+            {
+                texto: "¿Cuál es una consecuencia directa del vertido de efluentes industriales sin tratamiento en el Paraná?",
+                opciones: [
+                    "Formación de islotes naturales",
+                    "Eutrofización y disminución del oxígeno disuelto",
+                    "Aumento del caudal del río",
+                    "Reducción de las lluvias estacionales"
+                ],
+                correcta: 1
+            },
+            {
+                texto: "En estudios recientes, se ha detectado la presencia de microplásticos en el Paraná. ¿Cuál es su fuente principal?",
+                opciones: [
+                    "Residuos de la industria automotriz",
+                    "Desgaste de neumáticos y plásticos domésticos",
+                    "Restos de minería ilegal",
+                    "Derrames de petróleo"
+                ],
+                correcta: 1
+            },
+            {
+                texto: "¿Qué provincia argentina ha reportado mayores niveles de contaminación en zonas urbanas del Paraná?",
+                opciones: ["Corrientes", "Misiones", "Santa Fe", "Entre Ríos"],
+                correcta: 2
+            },
+            {
+                texto: "¿Qué efecto tiene la contaminación por agroquímicos sobre la fauna acuática del Paraná?",
+                opciones: [
+                    "Mejora la resistencia genética de los peces",
+                    "Provoca alteraciones endocrinas y reducción de la fertilidad",
+                    "Disminuye la biodiversidad bacteriana sin afectar a los peces",
+                    "Aumenta la transparencia del agua"
+                ],
+                correcta: 1
+            },
+            {
+                texto: "¿Cuál de estos organismos es usado como bioindicador para evaluar la contaminación del Paraná?",
+                opciones: [
+                    "Sábalo (Prochilodus lineatus)",
+                    "Dorado (Salminus brasiliensis)",
+                    "Mojarra (Astyanax spp.)",
+                    "Caracol manzana (Pomacea canaliculata)"
+                ],
+                correcta: 0
+            }
+        ];
+
+        let indice = 0;
+        let puntaje = 0;
+
+        const preguntaElem = document.getElementById("pregunta");
+        const opcionesElem = document.getElementById("opciones");
+        const resultadoElem = document.getElementById("resultado");
+
+        function mostrarPregunta() {
+            if (indice < preguntas.length) {
+                const actual = preguntas[indice];
+                preguntaElem.textContent = actual.texto;
+                opcionesElem.innerHTML = "";
+
+                actual.opciones.forEach((opcion, i) => {
+                    const boton = document.createElement("button");
+                    boton.textContent = opcion;
+                    boton.onclick = () => verificarRespuesta(i);
+                    opcionesElem.appendChild(boton);
+                });
+            } else {
+                mostrarResultado();
+            }
+        }
+
+        function verificarRespuesta(seleccion) {
+            const actual = preguntas[indice];
+            if (seleccion === actual.correcta) {
+                puntaje++;
+                alert("✅ ¡Correcto! Muy bien 😎");
+            } else {
+                alert("❌ Incorrecto. La respuesta correcta era: " + actual.opciones[actual.correcta]);
+            }
+            indice++;
+            mostrarPregunta();
+        }
+
+        function mostrarResultado() {
+            document.getElementById("juego").style.display = "none";
+            resultadoElem.innerHTML = `
+                <p>🎯 Puntaje final: ${puntaje} / ${preguntas.length}</p>
+                ${puntaje === preguntas.length ? "🔥 ¡Perfecto! Sos un experto ambiental del Paraná 💪" :
+                puntaje >= preguntas.length * 0.6 ? "👏 Muy bien, sabés bastante 🌱" :
+                "😅 Te falta un poco... ¡seguí aprendiendo sobre el río Paraná!"}
+            `;
+        }
+
+        mostrarPregunta();
+    </script>
+
+</body>
+</html>
